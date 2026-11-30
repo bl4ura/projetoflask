@@ -61,9 +61,19 @@ def salvar_aluno():
 
     if id_aluno == "":
         aluno_service.cadastrar(nome, telefone, cidade)
-
+    else:
+        aluno_service.editar(int(id_aluno), nome, telefone, cidade)
+    
     return redirect("/aluno/")
 
+
+def editar_aluno(id_aluno):
+    aluno = aluno_service.buscar(id_aluno)
+    if aluno is None:
+        return redirect("/aluno/")
+    
+    return render_template("aluno/form.html", aluno=aluno)
+    
 
 
 @app.route("/curso/")
