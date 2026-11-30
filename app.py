@@ -50,7 +50,7 @@ def listar_alunos():
 
 @app.route("/aluno/novo")
 def novo_aluno():
-    return render_template("aluno/form.html", alunos=None)
+    return render_template("aluno/form.html", aluno=None)
 
 @app.route("/aluno/<int:id_aluno>/editar")
 def editar_aluno(id_aluno):
@@ -73,16 +73,7 @@ def salvar_aluno():
     
     return redirect("/aluno/")
 
-
-def editar_aluno(id_aluno):
-    aluno = aluno_service.buscar(id_aluno)
-    if aluno is None:
-        return redirect("/aluno/")
     
-    return render_template("aluno/form.html", aluno=aluno)
-    
-
-
 @app.route("/curso/")
 def listar_cursos():
     cursos = curso_service.listar()
