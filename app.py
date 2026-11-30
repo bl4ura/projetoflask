@@ -52,6 +52,13 @@ def listar_alunos():
 def novo_aluno():
     return render_template("aluno/form.html", alunos=None)
 
+@app.route("/aluno/<int:id_aluno>/editar")
+def editar_aluno(id_aluno):
+    aluno = aluno_service.buscar(id_aluno)
+    if aluno is None:
+        return redirect("/aluno/")
+    return render_template("aluno/form.html", aluno=aluno)
+
 @app.route("/aluno/salvar", methods=["POST"])
 def salvar_aluno():
     id_aluno = request.form["id"]
