@@ -135,12 +135,18 @@ def salvar_curso():
 @app.route("/professor/")
 def listar_professores():
     professores = professor_service.listar()
-    return render_template("professor/professorlistar.html", professores=professores)
+    return render_template(
+        "professor/professorlistar.html",
+        professores=professores
+    )
 
 
 @app.route("/professor/novo")
 def novo_professor():
-    return render_template("professor/professorform.html", professor=None)
+    return render_template(
+        "professor/professorform.html",
+        professor=None
+    )
 
 
 @app.route("/professor/<int:id_professor>/editar")
@@ -150,7 +156,10 @@ def editar_professor(id_professor):
     if professor is None:
         return redirect("/professor/")
 
-    return render_template("professor/professorform.html", professor=professor)
+    return render_template(
+        "professor/professorform.html",
+        professor=professor
+    )
 
 
 @app.route("/professor/salvar", methods=["POST"])
@@ -163,7 +172,9 @@ def salvar_professor():
     if id_professor == "":
         professor_service.cadastrar(nome, email, titulacao)
     else:
-        professor_service.editar(int(id_professor), nome, email, titulacao)
+        professor_service.editar(
+            int(id_professor), nome, email, titulacao
+        )
 
     return redirect("/professor/")
 
@@ -175,12 +186,32 @@ def salvar_professor():
 @app.route("/disciplina/")
 def listar_disciplinas():
     disciplinas = disciplina_service.listar()
-    return render_template("disciplina/disciplinalistar.html", disciplinas=disciplinas)
+
+    return render_template(
+        "disciplina/disciplinalistar.html",
+        disciplinas=disciplinas
+    )
 
 
 @app.route("/disciplina/novo")
 def novo_disciplina():
-    return render_template("disciplina/disciplinaform.html", disciplinas=None)
+    return render_template(
+        "disciplina/disciplinaform.html",
+        disciplina=None
+    )
+
+
+@app.route("/disciplina/<int:id_disciplina>/editar")
+def editar_disciplina(id_disciplina):
+    disciplina = disciplina_service.buscar(id_disciplina)
+
+    if disciplina is None:
+        return redirect("/disciplina/")
+
+    return render_template(
+        "disciplina/disciplinaform.html",
+        disciplina=disciplina
+    )
 
 
 @app.route("/disciplina/salvar", methods=["POST"])
@@ -191,7 +222,16 @@ def salvar_disciplina():
     semestre = request.form["semestre"]
 
     if id_disciplina == "":
-        disciplina_service.cadastrar(nome, cargahoraria, semestre)
+        disciplina_service.cadastrar(
+            nome, cargahoraria, semestre
+        )
+    else:
+        disciplina_service.editar(
+            int(id_disciplina),
+            nome,
+            cargahoraria,
+            semestre
+        )
 
     return redirect("/disciplina/")
 
