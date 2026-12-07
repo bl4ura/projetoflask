@@ -46,3 +46,9 @@ def editar(id_professor, nome, email, titulacao):
         professor["titulacao"] = titulacao
 
     return professor
+
+def remover(id_professor):
+    professor = buscar(id_professor)
+    if professor is not None:
+        lista_professor.remove(professor)
+    return professor

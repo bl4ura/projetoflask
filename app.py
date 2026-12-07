@@ -132,6 +132,11 @@ def salvar_curso():
 
     return redirect("/curso/")
 
+@app.route("/curso/<int:id_curso>/remover", methods=["POST"])
+def remover_curso(id_curso):
+    curso_service.remover(id_curso)
+    return redirect("/curso/")
+
 
 # =====================================
 # PROFESSOR
@@ -178,10 +183,15 @@ def salvar_professor():
         professor_service.cadastrar(nome, email, titulacao)
     else:
         professor_service.editar(
-            int(id_professor), nome, email, titulacao
-        )
-
+            int(id_professor), nome, email, titulacao)
     return redirect("/professor/")
+
+@app.route("/professor/<int:id_professor>/remover", methods=["POST"])
+def remover_professor(id_professor):
+    professor_service.remover(id_professor)
+    return redirect("/professor/")
+
+
 
 
 # =====================================
@@ -239,6 +249,12 @@ def salvar_disciplina():
         )
 
     return redirect("/disciplina/")
+
+@app.route("/disciplina/<int:id_disciplina>/remover", methods=["POST"])
+def remover_disciplina(id_disciplina):
+    disciplina_service.remover(id_disciplina)
+    return redirect("/disciplina/")
+
 
 
 if __name__ == "__main__":
