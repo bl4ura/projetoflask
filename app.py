@@ -168,8 +168,7 @@ def editar_professor(id_professor):
 
     return render_template(
         "professor/professorform.html",
-        professor=professor
-    )
+        professor=professor)
 
 
 @app.route("/professor/salvar", methods=["POST"])
