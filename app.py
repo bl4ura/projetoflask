@@ -201,10 +201,7 @@ def remover_professor(id_professor):
 def listar_disciplinas():
     disciplinas = disciplina_service.listar()
 
-    return render_template(
-        "disciplina/disciplinalistar.html",
-        disciplinas=disciplinas
-    )
+    return render_template("disciplina/disciplinalistar.html", disciplinas=disciplinas)
 
 
 @app.route("/disciplina/novo")
