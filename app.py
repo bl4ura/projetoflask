@@ -73,6 +73,11 @@ def salvar_aluno():
     
     return redirect("/aluno/")
 
+@app.route("/aluno/<int:id_aluno>/remover", methods=["POST"])
+def remover_aluno(id_aluno):
+    aluno_service.remover(id_aluno)
+    return redirect("/aluno/")
+
 
 def editar_aluno(id_aluno):
     aluno = aluno_service.buscar(id_aluno)
