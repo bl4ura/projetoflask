@@ -109,6 +109,12 @@ def listar_cursos():
     return render_template("curso/cursolistar.html", cursos=cursos)
 
 
+@app.route("/curso/relatorio")
+def relatorio_curso():
+    cursos = curso_service.listar()
+    return render_template("curso/cursorelatorio.html", cursos=cursos)
+
+
 @app.route("/curso/novo")
 def novo_curso():
     return render_template("curso/cursoform.html", curso=None)
@@ -154,6 +160,12 @@ def listar_professores():
         "professor/professorlistar.html",
         professores=professores
     )
+
+
+@app.route("/aluno/relatorio")
+def relatorio_aluno():
+    alunos = aluno_service.listar()
+    return render_template("aluno/relatorio.html", alunos=alunos)
 
 
 @app.route("/professor/novo")
@@ -207,6 +219,12 @@ def listar_disciplinas():
     disciplinas = disciplina_service.listar()
 
     return render_template("disciplina/disciplinalistar.html", disciplinas=disciplinas)
+
+
+@app.route("/aluno/relatorio")
+def relatorio_aluno():
+    alunos = aluno_service.listar()
+    return render_template("aluno/relatorio.html", alunos=alunos)
 
 
 @app.route("/disciplina/novo")
