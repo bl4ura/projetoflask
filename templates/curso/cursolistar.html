@@ -17,7 +17,10 @@
       <h1 class="h3 mb-0">Cursos</h1>
 
       <div>
+        <a href="/curso/relatorio" class="btn btn-outline-dark btn-sm">Relatório</a>
+
         <a href="/curso/novo" class="btn btn-primary btn-sm">Novo curso</a>
+
         <a href="/" class="btn btn-outline-secondary btn-sm">Voltar ao início</a>
       </div>
     </div>
@@ -42,6 +45,7 @@
               <td>{{ curso.nome }}</td>
               <td>{{ curso.area }}</td>
               <td>
+                
                 <a href="/curso/{{ curso.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
                 <form action="/curso/{{ curso.id }}/remover" method="post" class="d-inline" onsubmit="return confirm('Confirma a remoção?')">                 
                   <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
